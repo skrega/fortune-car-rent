@@ -61,7 +61,7 @@
       <div class="sidebar__card">
         <img src="assets/car-card.jpg" alt="Автомобиль для проката">
         <div class="sidebar__card-text">
-          <p>Honda Civic · К567ХЦ77</p>
+          <p id="sidebar-car-text">Honda Civic · К567ХЦ77</p>
           <span>Выбрано для выдачи</span>
         </div>
       </div>
@@ -79,6 +79,9 @@
             <h1 class="topbar__title">Рабочий стол администратора</h1>
           </div>
         </div>
+        <button class="topbar__meta" type="button" id="reset-demo" title="Вернуть исходные тестовые данные">
+          Сбросить демо-данные
+        </button>
       </header>
 
       <section class="banner" aria-label="Обзор сервиса">
@@ -99,7 +102,11 @@
             </div>
             <div class="search">
               <label for="search">Поиск по клиенту или машине</label>
-              <input id="search" type="search" placeholder="Например, Kia или Волкова" disabled>
+              <input id="search" type="search" placeholder="Например, Kia или Волкова">
+              <div class="search__actions">
+                <button type="button" class="link-btn" id="search-reset" hidden>Сбросить поиск</button>
+              </div>
+              <p class="search__empty" id="search-empty" hidden>Ничего не найдено. Измените запрос или сбросьте поиск.</p>
             </div>
           </div>
 
@@ -116,186 +123,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>42</td>
-                  <td>Виноградов Андрей Юрьевич</td>
-                  <td>
-                    <div class="car-name">
-                      <strong>Honda Civic</strong>
-                      <span>К567ХЦ77</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="car-name">
-                      <strong>01.03.2027 10:00</strong>
-                      <span>до 04.03.2027 10:00</span>
-                    </div>
-                  </td>
-                  <td class="money">11&nbsp;700,00</td>
-                  <td><span class="badge badge--open">Без возврата</span></td>
-                </tr>
-                <tr>
-                  <td>40</td>
-                  <td>Волкова Дарья Романовна</td>
-                  <td>
-                    <div class="car-name">
-                      <strong>Volkswagen Tiguan</strong>
-                      <span>Е234ТУ77</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="car-name">
-                      <strong>20.12.2026 10:00</strong>
-                      <span>до 23.12.2026 10:00</span>
-                    </div>
-                  </td>
-                  <td class="money">19&nbsp;650,00</td>
-                  <td><span class="badge badge--open">Без возврата</span></td>
-                </tr>
-                <tr>
-                  <td>11</td>
-                  <td>Новикова Ольга Сергеевна</td>
-                  <td>
-                    <div class="car-name">
-                      <strong>Hyundai Solaris</strong>
-                      <span>С789ТК77</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="car-name">
-                      <strong>18.12.2026 11:00</strong>
-                      <span>до 21.12.2026 11:00</span>
-                    </div>
-                  </td>
-                  <td class="money">9&nbsp;000,00</td>
-                  <td><span class="badge badge--open">Без возврата</span></td>
-                </tr>
-                <tr>
-                  <td>33</td>
-                  <td>Белова Светлана Петровна</td>
-                  <td>
-                    <div class="car-name">
-                      <strong>Kia Sportage</strong>
-                      <span>Ф456ЩЭ77</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="car-name">
-                      <strong>12.12.2026 16:00</strong>
-                      <span>до 15.12.2026 16:00</span>
-                    </div>
-                  </td>
-                  <td class="money">15&nbsp;600,00</td>
-                  <td><span class="badge badge--open">Без возврата</span></td>
-                </tr>
-                <tr>
-                  <td>20</td>
-                  <td>Виноградов Андрей Юрьевич</td>
-                  <td>
-                    <div class="car-name">
-                      <strong>Renault Logan</strong>
-                      <span>М678СН77</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="car-name">
-                      <strong>09.12.2026 08:00</strong>
-                      <span>до 12.12.2026 08:00</span>
-                    </div>
-                  </td>
-                  <td class="money">6&nbsp;600,00</td>
-                  <td><span class="badge badge--open">Без возврата</span></td>
-                </tr>
-                <tr>
-                  <td>8</td>
-                  <td>Козлов Артём Николаевич</td>
-                  <td>
-                    <div class="car-name">
-                      <strong>Kia Rio</strong>
-                      <span>В456ОР77</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="car-name">
-                      <strong>08.12.2026 09:00</strong>
-                      <span>до 11.12.2026 09:00</span>
-                    </div>
-                  </td>
-                  <td class="money">8&nbsp;750,00</td>
-                  <td><span class="badge badge--open">Без возврата</span></td>
-                </tr>
-                <tr>
-                  <td>22</td>
-                  <td>Фёдоров Михаил Артёмович</td>
-                  <td>
-                    <div class="car-name">
-                      <strong>Lada Vesta</strong>
-                      <span>Н901ЕК77 · в аренде</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="car-name">
-                      <strong>06.12.2026 10:00</strong>
-                      <span>до 08.12.2026 10:00</span>
-                    </div>
-                  </td>
-                  <td class="money">4&nbsp;800,00</td>
-                  <td><span class="badge badge--busy">Машина занята</span></td>
-                </tr>
-                <tr>
-                  <td>17</td>
-                  <td>Семёнов Кирилл Евгеньевич</td>
-                  <td>
-                    <div class="car-name">
-                      <strong>Skoda Octavia</strong>
-                      <span>К345АВ77</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="car-name">
-                      <strong>05.12.2026 12:00</strong>
-                      <span>до 08.12.2026 12:00</span>
-                    </div>
-                  </td>
-                  <td class="money">10&nbsp;950,00</td>
-                  <td><span class="badge badge--open">Без возврата</span></td>
-                </tr>
-                <tr class="is-selected">
-                  <td>31</td>
-                  <td>Лебедева Елена Игоревна</td>
-                  <td>
-                    <div class="car-name">
-                      <strong>Toyota RAV4</strong>
-                      <span>У123ЧШ77 · в аренде</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="car-name">
-                      <strong>01.12.2026 08:00</strong>
-                      <span>до 05.12.2026 08:00</span>
-                    </div>
-                  </td>
-                  <td class="money">22&nbsp;500,00</td>
-                  <td><span class="badge badge--busy">Машина занята</span></td>
-                </tr>
-                <tr>
-                  <td>4</td>
-                  <td>Кузнецов Илья Андреевич</td>
-                  <td>
-                    <div class="car-name">
-                      <strong>Toyota Camry</strong>
-                      <span>А123ВС77 · в аренде</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="car-name">
-                      <strong>01.12.2026 00:00</strong>
-                      <span>до 06.12.2026 00:00</span>
-                    </div>
-                  </td>
-                  <td class="money">22&nbsp;800,00</td>
-                  <td><span class="badge badge--busy">Машина занята</span></td>
-                </tr>
+                <!-- строки рисует js/app.js -->
               </tbody>
             </table>
           </div>
@@ -312,55 +140,187 @@
             <img src="assets/car-card.jpg" alt="Выбранный автомобиль">
             <div>
               <p class="booking-visual__label">Авто в форме</p>
-              <p class="booking-visual__title">Honda Civic</p>
-              <p class="booking-visual__meta">К567ХЦ77 · 3 800 ₽/сутки</p>
+              <p class="booking-visual__title" id="booking-visual-title">Honda Civic</p>
+              <p class="booking-visual__meta" id="booking-visual-meta">К567ХЦ77 · 3 800 ₽/сутки</p>
             </div>
           </div>
 
-          <form class="form" action="#" method="post">
+          <form class="form" id="booking-form" action="#" method="post" novalidate>
             <div class="field">
-              <label for="client">Клиент</label>
-              <select id="client" name="client_id" disabled>
-                <option value="15" selected>15 — Виноградов Андрей Юрьевич</option>
-                <option value="16">16 — Белова Светлана Петровна</option>
-              </select>
+              <label id="label-client" for="client-trigger">Клиент</label>
+              <div class="combo" data-combo="client">
+                <button
+                  type="button"
+                  class="combo__trigger"
+                  id="client-trigger"
+                  aria-labelledby="label-client"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="client-list"
+                >
+                  <span class="combo__value">
+                    <span class="combo__title">— выберите клиента —</span>
+                  </span>
+                  <svg class="combo__chevron" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="combo__panel" hidden>
+                  <div class="combo__search-wrap">
+                    <input class="combo__search" type="search" placeholder="Поиск по имени или id" autocomplete="off">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                      <path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <ul class="combo__list" id="client-list" role="listbox" aria-labelledby="label-client"></ul>
+                  <p class="combo__empty" hidden>Ничего не найдено</p>
+                </div>
+                <input type="hidden" id="client" name="client_id" required>
+              </div>
+              <p class="field-error" id="error-client"></p>
             </div>
 
             <div class="field">
-              <label for="car">Автомобиль</label>
-              <select id="car" name="car_id" disabled>
-                <option value="19" selected>19 — Honda Civic, К567ХЦ77, 3 800 ₽/сутки</option>
-                <option value="18">18 — Volkswagen Tiguan, Е234ТУ77, 6 000 ₽/сутки</option>
-              </select>
+              <label id="label-car" for="car-trigger">Автомобиль</label>
+              <div class="combo" data-combo="car">
+                <button
+                  type="button"
+                  class="combo__trigger"
+                  id="car-trigger"
+                  aria-labelledby="label-car"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="car-list"
+                >
+                  <span class="combo__value">
+                    <span class="combo__title">— выберите автомобиль —</span>
+                  </span>
+                  <svg class="combo__chevron" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="combo__panel" hidden>
+                  <div class="combo__search-wrap">
+                    <input class="combo__search" type="search" placeholder="Поиск по марке, модели, номеру" autocomplete="off">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                      <path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <ul class="combo__list" id="car-list" role="listbox" aria-labelledby="label-car"></ul>
+                  <p class="combo__empty" hidden>Ничего не найдено</p>
+                </div>
+                <input type="hidden" id="car" name="car_id" required>
+              </div>
+              <p class="field-error" id="error-car"></p>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="start_date">Начало аренды</label>
-                <input id="start_date" name="start_date" type="text" value="2027-03-01 10:00:00" disabled>
+                <label for="start_date_display">Начало аренды</label>
+                <div class="date-field" data-date="start_date">
+                  <input
+                    class="date-field__input"
+                    id="start_date_display"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="ДД.ММ.ГГГГ ЧЧ:ММ"
+                    autocomplete="off"
+                    maxlength="16"
+                    spellcheck="false"
+                  >
+                  <button
+                    type="button"
+                    class="date-field__icon"
+                    aria-label="Открыть календарь начала аренды"
+                    title="Календарь"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                      <path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                  <div class="date-field__popover" hidden></div>
+                  <input type="hidden" id="start_date" name="start_date" required>
+                </div>
+                <p class="field-error" id="error-start"></p>
               </div>
               <div class="field">
-                <label for="end_date">Окончание аренды</label>
-                <input id="end_date" name="end_date" type="text" value="2027-03-04 10:00:00" disabled>
+                <label for="end_date_display">Окончание аренды</label>
+                <div class="date-field" data-date="end_date">
+                  <input
+                    class="date-field__input"
+                    id="end_date_display"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="ДД.ММ.ГГГГ ЧЧ:ММ"
+                    autocomplete="off"
+                    maxlength="16"
+                    spellcheck="false"
+                  >
+                  <button
+                    type="button"
+                    class="date-field__icon"
+                    aria-label="Открыть календарь окончания аренды"
+                    title="Календарь"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                      <path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                  <div class="date-field__popover" hidden></div>
+                  <input type="hidden" id="end_date" name="end_date" required>
+                </div>
+                <p class="field-error" id="error-end"></p>
               </div>
             </div>
 
             <div class="field">
-              <label for="service">Дополнительная услуга</label>
-              <select id="service" name="service_id" disabled>
-                <option value="1" selected>1 — Навигатор, 300,00 ₽</option>
-              </select>
+              <label id="label-service" for="service-trigger">Дополнительная услуга</label>
+              <div class="combo" data-combo="service">
+                <button
+                  type="button"
+                  class="combo__trigger"
+                  id="service-trigger"
+                  aria-labelledby="label-service"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="service-list"
+                >
+                  <span class="combo__value">
+                    <span class="combo__title">— выберите услугу —</span>
+                  </span>
+                  <svg class="combo__chevron" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="combo__panel" hidden>
+                  <div class="combo__search-wrap">
+                    <input class="combo__search" type="search" placeholder="Поиск по названию услуги" autocomplete="off">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                      <path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <ul class="combo__list" id="service-list" role="listbox" aria-labelledby="label-service"></ul>
+                  <p class="combo__empty" hidden>Ничего не найдено</p>
+                </div>
+                <input type="hidden" id="service" name="service_id" required>
+              </div>
+              <p class="field-error" id="error-service"></p>
             </div>
 
             <div class="selection" aria-live="polite">
               <p class="selection__label">Выбрано для оформления</p>
-              <p class="selection__value">
-                Клиент №&nbsp;15, Виноградов Андрей Юрьевич · машина №&nbsp;19, Honda Civic
-                (К567ХЦ77) · 3 суток · навигатор 300,00 ₽ · итог договора 11&nbsp;700,00 ₽
-              </p>
+              <p class="selection__value" id="selection-value">Выберите клиента, машину, даты и услугу.</p>
             </div>
 
-            <button class="btn" type="submit" disabled>Оформить договор</button>
+            <p class="form-alert form-alert--error" id="form-error" hidden></p>
+            <div class="form-alert form-alert--success" id="form-success" hidden></div>
+
+            <button class="btn" id="submit-rental" type="submit">Оформить договор</button>
           </form>
         </section>
       </main>
@@ -398,6 +358,6 @@
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
