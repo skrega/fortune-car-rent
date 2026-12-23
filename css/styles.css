@@ -134,9 +134,9 @@ code {
 .sidebar__logo {
   width: var(--rail);
   height: var(--rail);
-  border-radius: 14px;
-  object-fit: cover;
-  background: #fff;
+  border-radius: 50%;
+  object-fit: contain;
+  background: transparent;
   flex: 0 0 auto;
   transition: transform var(--ease), box-shadow var(--ease);
 }
@@ -511,7 +511,10 @@ code {
   right: 1.2rem;
   bottom: -18px;
   width: min(170px, 28vw);
+  height: min(170px, 28vw);
+  object-fit: contain;
   border-radius: 50%;
+  background: transparent;
   border: 4px solid rgba(255, 255, 255, 0.55);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
   z-index: 1;
@@ -940,6 +943,7 @@ tbody tr.is-selected td:first-child {
 
   .banner__wheel {
     width: 110px;
+    height: 110px;
     right: 0.7rem;
   }
 
