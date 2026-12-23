@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Колесо Фортуны — рабочее место администратора</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <input class="sidebar-toggle" type="checkbox" id="sidebar-collapsed" hidden>
+
+    <aside class="sidebar">
+      <div class="sidebar__top">
+        <div class="sidebar__brand">
+          <img class="sidebar__logo" src="assets/wheel.jpg" alt="Колесо">
+          <div class="sidebar__brand-text">
+            <p class="sidebar__name">Колесо <span>Фортуны</span></p>
+            <p class="sidebar__role">CRM стойки проката</p>
+          </div>
+        </div>
+
+        <label class="sidebar__collapse" for="sidebar-collapsed" title="Свернуть или развернуть меню" aria-label="Свернуть или развернуть меню">
+          <svg class="icon-collapse" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-expand" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="sidebar__collapse-text sidebar__collapse-text--hide">Свернуть</span>
+          <span class="sidebar__collapse-text sidebar__collapse-text--show">Развернуть</span>
+        </label>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Разделы страницы">
+        <a class="sidebar__link is-active" href="#catalog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Договоры</span>
+        </a>
+        <a class="sidebar__link" href="#booking">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span>Оформление</span>
+        </a>
+        <a class="sidebar__link" href="#report">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 19V5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8 16V10M12 16V7M16 16v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Отчёт</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__card">
+        <img src="assets/car-card.jpg" alt="Автомобиль для проката">
+        <div class="sidebar__card-text">
+          <p>Honda Civic · К567ХЦ77</p>
+          <span>Выбрано для выдачи</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar__left">
+          <label class="topbar__toggle" for="sidebar-collapsed" title="Свернуть или развернуть меню" aria-label="Свернуть или развернуть меню">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </label>
+          <div>
+            <h1 class="topbar__title">Рабочий стол администратора</h1>
+            <p class="topbar__note">Список, оформление договора и отчёт на одной странице</p>
+          </div>
+        </div>
+        <div class="topbar__meta">
+          <span>Снимок данных: 01.12.2026 12:00</span>
+        </div>
+      </header>
+
+      <section class="banner" aria-label="Обзор сервиса">
+        <img class="banner__bg" src="assets/bg-car.jpg" alt="">
+        <div class="banner__content">
+          <p class="banner__eyebrow">Прокат без водителя</p>
+          <h2>Контроль выдач и возвратов</h2>
+          <p>Смотрите последние договоры, оформляйте машину с услугами и сверяйте выручку по месяцам.</p>
+        </div>
+        <img class="banner__wheel" src="assets/wheel.jpg" alt="">
+      </section>
+
+      <main class="layout">
+        <section class="panel" id="catalog">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title">Последние договоры</h2>
+              <p class="panel__note">
+                Результат запроса 1 из <code>queries.sql</code>: 10 договоров,
+                сортировка по дате начала, затем по id.
+              </p>
+            </div>
+            <div class="search">
+              <label for="search">Поиск по клиенту или машине</label>
+              <input id="search" type="search" placeholder="Например, Kia или Волкова" disabled>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>Клиент</th>
+                  <th>Машина</th>
+                  <th>Период</th>
+                  <th>Сумма, ₽</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>42</td>
+                  <td>Виноградов Андрей Юрьевич</td>
+                  <td>
+                    <div class="car-name">
+                      <strong>Honda Civic</strong>
+                      <span>К567ХЦ77</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="car-name">
+                      <strong>01.03.2027 10:00</strong>
+                      <span>до 04.03.2027 10:00</span>
+                    </div>
+                  </td>
+                  <td class="money">11&nbsp;700,00</td>
+                  <td><span class="badge badge--open">Без возврата</span></td>
+                </tr>
+                <tr>
+                  <td>40</td>
+                  <td>Волкова Дарья Романовна</td>
+                  <td>
+                    <div class="car-name">
+                      <strong>Volkswagen Tiguan</strong>
+                      <span>Е234ТУ77</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="car-name">
+                      <strong>20.12.2026 10:00</strong>
+                      <span>до 23.12.2026 10:00</span>
+                    </div>
+                  </td>
+                  <td class="money">19&nbsp;650,00</td>
+                  <td><span class="badge badge--open">Без возврата</span></td>
+                </tr>
+                <tr>
+                  <td>11</td>
+                  <td>Новикова Ольга Сергеевна</td>
+                  <td>
+                    <div class="car-name">
+                      <strong>Hyundai Solaris</strong>
+                      <span>С789ТК77</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="car-name">
+                      <strong>18.12.2026 11:00</strong>
+                      <span>до 21.12.2026 11:00</span>
+                    </div>
+                  </td>
+                  <td class="money">9&nbsp;000,00</td>
+                  <td><span class="badge badge--open">Без возврата</span></td>
+                </tr>
+                <tr>
+                  <td>33</td>
+                  <td>Белова Светлана Петровна</td>
+                  <td>
+                    <div class="car-name">
+                      <strong>Kia Sportage</strong>
+                      <span>Ф456ЩЭ77</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="car-name">
+                      <strong>12.12.2026 16:00</strong>
+                      <span>до 15.12.2026 16:00</span>
+                    </div>
+                  </td>
+                  <td class="money">15&nbsp;600,00</td>
+                  <td><span class="badge badge--open">Без возврата</span></td>
+                </tr>
+                <tr>
+                  <td>20</td>
+                  <td>Виноградов Андрей Юрьевич</td>
+                  <td>
+                    <div class="car-name">
+                      <strong>Renault Logan</strong>
+                      <span>М678СН77</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="car-name">
+                      <strong>09.12.2026 08:00</strong>
+                      <span>до 12.12.2026 08:00</span>
+                    </div>
+                  </td>
+                  <td class="money">6&nbsp;600,00</td>
+                  <td><span class="badge badge--open">Без возврата</span></td>
+                </tr>
+                <tr>
+                  <td>8</td>
+                  <td>Козлов Артём Николаевич</td>
+                  <td>
+                    <div class="car-name">
+                      <strong>Kia Rio</strong>
+                      <span>В456ОР77</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="car-name">
+                      <strong>08.12.2026 09:00</strong>
+                      <span>до 11.12.2026 09:00</span>
+                    </div>
+                  </td>
+                  <td class="money">8&nbsp;750,00</td>
+                  <td><span class="badge badge--open">Без возврата</span></td>
+                </tr>
+                <tr>
+                  <td>22</td>
+                  <td>Фёдоров Михаил Артёмович</td>
+                  <td>
+                    <div class="car-name">
+                      <strong>Lada Vesta</strong>
+                      <span>Н901ЕК77 · в аренде</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="car-name">
+                      <strong>06.12.2026 10:00</strong>
+                      <span>до 08.12.2026 10:00</span>
+                    </div>
+                  </td>
+                  <td class="money">4&nbsp;800,00</td>
+                  <td><span class="badge badge--busy">Машина занята</span></td>
+                </tr>
+                <tr>
+                  <td>17</td>
+                  <td>Семёнов Кирилл Евгеньевич</td>
+                  <td>
+                    <div class="car-name">
+                      <strong>Skoda Octavia</strong>
+                      <span>К345АВ77</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="car-name">
+                      <strong>05.12.2026 12:00</strong>
+                      <span>до 08.12.2026 12:00</span>
+                    </div>
+                  </td>
+                  <td class="money">10&nbsp;950,00</td>
+                  <td><span class="badge badge--open">Без возврата</span></td>
+                </tr>
+                <tr class="is-selected">
+                  <td>31</td>
+                  <td>Лебедева Елена Игоревна</td>
+                  <td>
+                    <div class="car-name">
+                      <strong>Toyota RAV4</strong>
+                      <span>У123ЧШ77 · в аренде</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="car-name">
+                      <strong>01.12.2026 08:00</strong>
+                      <span>до 05.12.2026 08:00</span>
+                    </div>
+                  </td>
+                  <td class="money">22&nbsp;500,00</td>
+                  <td><span class="badge badge--busy">Машина занята</span></td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Кузнецов Илья Андреевич</td>
+                  <td>
+                    <div class="car-name">
+                      <strong>Toyota Camry</strong>
+                      <span>А123ВС77 · в аренде</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="car-name">
+                      <strong>01.12.2026 00:00</strong>
+                      <span>до 06.12.2026 00:00</span>
+                    </div>
+                  </td>
+                  <td class="money">22&nbsp;800,00</td>
+                  <td><span class="badge badge--busy">Машина занята</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" id="booking">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title">Новый договор</h2>
+              <p class="panel__note">
+                Операция из ДЗ 5: договор в <code>rentals</code> и услуга в <code>rental_services</code>.
+              </p>
+            </div>
+          </div>
+
+          <div class="booking-visual">
+            <img src="assets/car-card.jpg" alt="Выбранный автомобиль">
+            <div>
+              <p class="booking-visual__label">Авто в форме</p>
+              <p class="booking-visual__title">Honda Civic</p>
+              <p class="booking-visual__meta">К567ХЦ77 · 3 800 ₽/сутки</p>
+            </div>
+          </div>
+
+          <form class="form" action="#" method="post">
+            <div class="field">
+              <label for="client">Клиент</label>
+              <select id="client" name="client_id" disabled>
+                <option value="15" selected>15 — Виноградов Андрей Юрьевич</option>
+                <option value="16">16 — Белова Светлана Петровна</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="car">Автомобиль</label>
+              <select id="car" name="car_id" disabled>
+                <option value="19" selected>19 — Honda Civic, К567ХЦ77, 3 800 ₽/сутки</option>
+                <option value="18">18 — Volkswagen Tiguan, Е234ТУ77, 6 000 ₽/сутки</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="start_date">Начало аренды</label>
+                <input id="start_date" name="start_date" type="text" value="2027-03-01 10:00:00" disabled>
+              </div>
+              <div class="field">
+                <label for="end_date">Окончание аренды</label>
+                <input id="end_date" name="end_date" type="text" value="2027-03-04 10:00:00" disabled>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="service">Дополнительная услуга</label>
+              <select id="service" name="service_id" disabled>
+                <option value="1" selected>1 — Навигатор, 300,00 ₽</option>
+              </select>
+            </div>
+
+            <div class="selection" aria-live="polite">
+              <p class="selection__label">Выбрано для оформления</p>
+              <p class="selection__value">
+                Клиент №&nbsp;15, Виноградов Андрей Юрьевич · машина №&nbsp;19, Honda Civic
+                (К567ХЦ77) · 3 суток · навигатор 300,00 ₽ · итог договора 11&nbsp;700,00 ₽
+              </p>
+            </div>
+
+            <button class="btn" type="submit" disabled>Оформить договор</button>
+            <p class="hint">Кнопка отключена до ДЗ 8. Логика на JavaScript появится позже.</p>
+          </form>
+        </section>
+      </main>
+
+      <section class="panel report" id="report">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Отчёт по месяцам</h2>
+            <p class="panel__note">
+              Отчёт 1 из <code>reports.sql</code>: месяцы с 5 и более договорами.
+            </p>
+          </div>
+        </div>
+        <p class="report-meta">
+          Период: с 01.06.2026 00:00 включительно до 01.12.2026 00:00 не включая эту секунду.
+          Выручка — сумма <code>total_price</code>, ₽.
+        </p>
+
+        <div class="report-grid">
+          <article class="stat">
+            <p class="stat__month">Август 2026</p>
+            <p class="stat__count">5 договоров</p>
+            <p class="stat__money">62&nbsp;950,00 ₽</p>
+          </article>
+          <article class="stat">
+            <p class="stat__month">Сентябрь 2026</p>
+            <p class="stat__count">7 договоров</p>
+            <p class="stat__money">84&nbsp;150,00 ₽</p>
+          </article>
+          <article class="stat">
+            <p class="stat__month">Октябрь 2026</p>
+            <p class="stat__count">6 договоров</p>
+            <p class="stat__money">76&nbsp;950,00 ₽</p>
+          </article>
+          <article class="stat stat--top">
+            <p class="stat__month">Ноябрь 2026</p>
+            <p class="stat__count">10 договоров</p>
+            <p class="stat__money">204&nbsp;700,00 ₽</p>
+          </article>
+        </div>
+        <p class="empty">За выбранный период отчёт пуст.</p>
+      </section>
+
+      <p class="footer-note">
+        Страница статическая: данные сверены с PostgreSQL. Поиск и отправка формы заработают в ДЗ 8.
+        Откройте файл <code>index.html</code> прямо из папки проекта.
+      </p>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
